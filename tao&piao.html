@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>恋爱100件小事 ✨</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome图标 -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 自定义Tailwind配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // 马卡龙色系
+            macaron: {
+              pink: '#FFE6EA',    // 马卡龙粉
+              blue: '#E0F7FF',    // 马卡龙蓝
+              yellow: '#FFF9E6',  // 马卡龙黄
+              green: '#E6FFE9',   // 马卡龙绿
+              purple: '#F0E6FF',  // 马卡龙紫
+              red: '#FFE6E6',     // 浅红
+            },
+            font: {
+              primary: '#333333',
+              secondary: '#666666',
+              light: '#999999',
+            }
+          },
+          fontFamily: {
+            cute: ['"Comic Sans MS"', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+          },
+          boxShadow: {
+            'cute': '0 4px 12px rgba(255, 200, 210, 0.2)',
+            'hover': '0 6px 16px rgba(255, 180, 190, 0.3)',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- 自定义样式 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .check-item-checked {
+        @apply bg-macaron-pink/30 line-through text-font-light;
+      }
+      .tab-active {
+        @apply bg-macaron-pink text-font-primary font-medium;
+      }
+      .animate-check {
+        animation: checkBounce 0.3s ease-in-out;
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    }
+    
+    @keyframes checkBounce {
+      0% { transform: scale(0.8); opacity: 0; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-macaron-pink/10 to-macaron-blue/10 min-h-screen font-cute text-font-primary">
+  <!-- 页面头部 -->
+  <header class="py-6 px-4 sm:px-8 md:px-12 animate-fade-in">
+    <div class="max-w-5xl mx-auto text-center">
+      <h1 class="text-[clamp(2rem,5vw,3rem)] font-bold text-font-primary mb-2 flex items-center justify-center gap-2">
+        <i class="fa fa-heart text-pink-500 animate-pulse"></i>
+        恋爱100件小事
+        <i class="fa fa-heart text-pink-500 animate-pulse"></i>
+      </h1>
+      <p class="text-font-secondary text-lg sm:text-xl mb-4">和喜欢的人一起完成，把浪漫藏进日常 💖</p>
+      
+      <!-- 进度统计 -->
+      <div class="max-w-2xl mx-auto bg-white rounded-xl p-4 shadow-cute mb-6">
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-medium">完成进度</span>
+          <span id="progress-text" class="text-pink-500 font-bold">0/100 (0%)</span>
+        </div>
+        <div class="h-4 bg-macaron-yellow/50 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-macaron-pink rounded-full w-0 transition-all duration-500"></div>
+        </div>
+      </div>
+      
+      <!-- 分类标签 -->
+      <div class="flex flex-wrap justify-center gap-2 mb-6 scrollbar-hide overflow-x-auto pb-2">
+        <button class="tab-active tab-btn px-4 py-2 rounded-full text-sm sm:text-base transition-all duration-300" data-tab="all">
+          全部
+        </button>
+        <button class="tab-btn px-4 py-2 rounded-full text-sm sm:text-base transition-all duration-300 bg-white hover:bg-macaron-pink/50" data-tab="daily">
+          日常小事
+        </button>
+        <button class="tab-btn px-4 py-2 rounded-full text-sm sm:text-base transition-all duration-300 bg-white hover:bg-macaron-pink/50" data-tab="romantic">
+          浪漫时刻
+        </button>
+        <button class="tab-btn px-4 py-2 rounded-full text-sm sm:text-base transition-all duration-300 bg-white hover:bg-macaron-pink/50" data-tab="adventure">
+          冒险体验
+        </button>
+        <button class="tab-btn px-4 py-2 rounded-full text-sm sm:text-base transition-all duration-300 bg-white hover:bg-macaron-pink/50" data-tab="warm">
+          暖心瞬间
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要内容 -->
+  <main class="px-4 sm:px-8 md:px-12 pb-16 animate-fade-in">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- 恋爱100件事列表 - 由JS动态渲染 -->
+      <div id="checklist-container"></div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-macaron-pink/20 py-6 text-center text-font-light">
+    <div class="max-w-5xl mx-auto px-4">
+      <p>愿我们把每个平凡的日子都过得浪漫又可爱 💞</p>
+      <p class="mt-2 text-xs">© 2025 恋爱小事清单 | 马卡龙可爱版</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript逻辑 -->
+  <script>
+    // 恋爱100件事数据
+    const loveChecklist = [
+      // 日常小事 (daily)
+      { id: 1, text: "一起做早餐", category: "daily" },
+      { id: 2, text: "牵手散步回家", category: "daily" },
+      { id: 3, text: "一起洗碗", category: "daily" },
+      { id: 4, text: "分享同一副耳机听歌", category: "daily" },
+      { id: 5, text: "一起敷面膜", category: "daily" },
+      { id: 6, text: "帮对方吹头发", category: "daily" },
+      { id: 7, text: "一起整理房间", category: "daily" },
+      { id: 8, text: "一起逛超市买食材", category: "daily" },
+      { id: 9, text: "给对方准备爱心便当", category: "daily" },
+      { id: 10, text: "一起看一部喜欢的电影", category: "daily" },
+      { id: 11, text: "睡前道晚安", category: "daily" },
+      { id: 12, text: "早上互相叫醒", category: "daily" },
+      { id: 13, text: "一起喝一杯奶茶", category: "daily" },
+      { id: 14, text: "帮对方系鞋带", category: "daily" },
+      { id: 15, text: "一起做瑜伽/运动", category: "daily" },
+      { id: 16, text: "分享今天的趣事", category: "daily" },
+      { id: 17, text: "一起拼拼图", category: "daily" },
+      { id: 18, text: "给对方捏肩放松", category: "daily" },
+      { id: 19, text: "一起泡脚", category: "daily" },
+      { id: 20, text: "一起玩小游戏", category: "daily" },
+      { id: 21, text: "一起学一道新菜", category: "daily" },
+      { id: 22, text: "帮对方挑衣服", category: "daily" },
+      { id: 23, text: "一起逛菜市场", category: "daily" },
+      { id: 24, text: "一起晒太阳发呆", category: "daily" },
+      { id: 25, text: "一起喝清晨的第一杯水", category: "daily" },
+
+      // 浪漫时刻 (romantic)
+      { id: 26, text: "一起看日出", category: "romantic" },
+      { id: 27, text: "一起看日落", category: "romantic" },
+      { id: 28, text: "一起看星星", category: "romantic" },
+      { id: 29, text: "写一封情书给对方", category: "romantic" },
+      { id: 30, text: "一起过情人节", category: "romantic" },
+      { id: 31, text: "送对方一束花", category: "romantic" },
+      { id: 32, text: "一起去海边", category: "romantic" },
+      { id: 33, text: "一起泡温泉", category: "romantic" },
+      { id: 34, text: "一起拍情侣照", category: "romantic" },
+      { id: 35, text: "一起去摩天轮", category: "romantic" },
+      { id: 36, text: "烛光晚餐", category: "romantic" },
+      { id: 37, text: "一起跳舞", category: "romantic" },
+      { id: 38, text: "一起放烟花", category: "romantic" },
+      { id: 39, text: "一起去教堂", category: "romantic" },
+      { id: 40, text: "一起看演唱会", category: "romantic" },
+      { id: 41, text: "一起去美术馆", category: "romantic" },
+      { id: 42, text: "一起喝红酒", category: "romantic" },
+      { id: 43, text: "一起写情侣日记", category: "romantic" },
+      { id: 44, text: "一起过纪念日", category: "romantic" },
+      { id: 45, text: "一起去露营看星空", category: "romantic" },
+      { id: 46, text: "一起做手工礼物", category: "romantic" },
+      { id: 47, text: "一起去咖啡馆打卡", category: "romantic" },
+      { id: 48, text: "一起穿情侣装", category: "romantic" },
+      { id: 49, text: "一起去古镇旅行", category: "romantic" },
+      { id: 50, text: "在公共场合偷偷亲吻", category: "romantic" },
+
+      // 冒险体验 (adventure)
+      { id: 51, text: "一起去爬山", category: "adventure" },
+      { id: 52, text: "一起去野餐", category: "adventure" },
+      { id: 53, text: "一起去自驾游", category: "adventure" },
+      { id: 54, text: "一起去滑雪", category: "adventure" },
+      { id: 55, text: "一起去潜水", category: "adventure" },
+      { id: 56, text: "一起去跳伞（体验）", category: "adventure" },
+      { id: 57, text: "一起去漂流", category: "adventure" },
+      { id: 58, text: "一起去动物园", category: "adventure" },
+      { id: 59, text: "一起去游乐园", category: "adventure" },
+      { id: 60, text: "一起去徒步", category: "adventure" },
+      { id: 61, text: "一起去采摘水果", category: "adventure" },
+      { id: 62, text: "一起去看极光（如果可以）", category: "adventure" },
+      { id: 63, text: "一起去沙漠看星空", category: "adventure" },
+      { id: 64, text: "一起去坐热气球", category: "adventure" },
+      { id: 65, text: "一起去冲浪", category: "adventure" },
+      { id: 66, text: "一起去骑马", category: "adventure" },
+      { id: 67, text: "一起去看流星雨", category: "adventure" },
+      { id: 68, text: "一起去尝试蹦极", category: "adventure" },
+      { id: 69, text: "一起去看海豚", category: "adventure" },
+      { id: 70, text: "一起去逛夜市", category: "adventure" },
+      { id: 71, text: "一起去看话剧", category: "adventure" },
+      { id: 72, text: "一起去玩密室逃脱", category: "adventure" },
+      { id: 73, text: "一起去玩剧本杀", category: "adventure" },
+      { id: 74, text: "一起去钓鱼", category: "adventure" },
+      { id: 75, text: "一起去学潜水", category: "adventure" },
+
+      // 暖心瞬间 (warm)
+      { id: 76, text: "对方生病时照顾TA", category: "warm" },
+      { id: 77, text: "记住对方的喜好", category: "warm" },
+      { id: 78, text: "给对方一个惊喜", category: "warm" },
+      { id: 79, text: "认真听对方倾诉", category: "warm" },
+      { id: 80, text: "包容对方的小脾气", category: "warm" },
+      { id: 81, text: "一起规划未来", category: "warm" },
+      { id: 82, text: "为对方挡雨", category: "warm" },
+      { id: 83, text: "一起养一盆小植物", category: "warm" },
+      { id: 84, text: "一起养宠物", category: "warm" },
+      { id: 85, text: "鼓励对方的梦想", category: "warm" },
+      { id: 86, text: "一起做公益", category: "warm" },
+      { id: 87, text: "帮对方解决困难", category: "warm" },
+      { id: 88, text: "一起回忆初识的样子", category: "warm" },
+      { id: 89, text: "给对方起专属昵称", category: "warm" },
+      { id: 90, text: "一起庆祝小成就", category: "warm" },
+      { id: 91, text: "在对方难过时拥抱TA", category: "warm" },
+      { id: 92, text: "一起学习新技能", category: "warm" },
+      { id: 93, text: "支持对方的决定", category: "warm" },
+      { id: 94, text: "一起去对方的母校", category: "warm" },
+      { id: 95, text: "见对方的好朋友", category: "warm" },
+      { id: 96, text: "和对方家人一起吃饭", category: "warm" },
+      { id: 97, text: "一起做家务分工", category: "warm" },
+      { id: 98, text: "原谅对方的错误", category: "warm" },
+      { id: 99, text: "一起许愿", category: "warm" },
+      { id: 100, text: "告诉对方：我爱你", category: "warm" }
+    ];
+
+    // 本地存储相关
+    const STORAGE_KEY = 'love_checklist_status';
+    
+    // 获取已勾选的项目
+    function getCheckedItems() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored ? JSON.parse(stored) : {};
+    }
+    
+    // 保存勾选状态
+    function saveCheckedItem(id, isChecked) {
+      const checkedItems = getCheckedItems();
+      checkedItems[id] = isChecked;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedItems));
+      updateProgress();
+    }
+    
+    // 更新进度统计
+    function updateProgress() {
+      const checkedItems = getCheckedItems();
+      const checkedCount = Object.values(checkedItems).filter(Boolean).length;
+      const totalCount = loveChecklist.length;
+      const percentage = Math.round((checkedCount / totalCount) * 100);
+      
+      // 更新文本
+      document.getElementById('progress-text').textContent = `${checkedCount}/${totalCount} (${percentage}%)`;
+      // 更新进度条
+      document.getElementById('progress-bar').style.width = `${percentage}%`;
+    }
+
+    // 渲染清单项目
+    function renderChecklist(filter = 'all') {
+      const container = document.getElementById('checklist-container');
+      const checkedItems = getCheckedItems();
+      container.innerHTML = '';
+      
+      // 筛选数据
+      const filteredList = filter === 'all' 
+        ? loveChecklist 
+        : loveChecklist.filter(item => item.category === filter);
+      
+      // 渲染每个项目
+      filteredList.forEach(item => {
+        const isChecked = checkedItems[item.id] || false;
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-xl p-4 shadow-cute hover:shadow-hover transition-all duration-300 transform hover:-translate-y-1 animate-fade-in ${isChecked ? 'check-item-checked' : ''}`;
+        card.setAttribute('data-id', item.id);
+        
+        card.innerHTML = `
+          <div class="flex items-center gap-3">
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" ${isChecked ? 'checked' : ''}>
+              <div class="w-6 h-6 bg-white border-2 border-macaron-pink rounded-full peer-checked:bg-macaron-pink transition-all duration-300 flex items-center justify-center">
+                <i class="fa fa-check text-white text-xs opacity-0 peer-checked:opacity-100 animate-check"></i>
+              </div>
+            </label>
+            <p class="text-sm sm:text-base flex-1">${item.id}. ${item.text}</p>
+            <i class="fa fa-heart-o text-macaron-pink/50 hover:text-pink-500 cursor-pointer transition-colors"></i>
+          </div>
+        `;
+        
+        // 勾选事件
+        const checkbox = card.querySelector('input[type="checkbox"]');
+        checkbox.addEventListener('change', (e) => {
+          const id = parseInt(card.getAttribute('data-id'));
+          saveCheckedItem(id, e.target.checked);
+          card.classList.toggle('check-item-checked', e.target.checked);
+        });
+        
+        // 爱心点击效果
+        const heartIcon = card.querySelector('.fa-heart-o');
+        heartIcon.addEventListener('click', () => {
+          heartIcon.classList.toggle('fa-heart-o');
+          heartIcon.classList.toggle('fa-heart');
+          heartIcon.classList.toggle('text-pink-500');
+        });
+        
+        container.appendChild(card);
+      });
+      
+      // 更新进度
+      updateProgress();
+    }
+
+    // 标签切换事件
+    function initTabs() {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // 移除所有激活状态
+          tabButtons.forEach(t => t.classList.remove('tab-active'));
+          tabButtons.forEach(t => t.classList.add('bg-white', 'hover:bg-macaron-pink/50'));
+          // 添加当前激活状态
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-white', 'hover:bg-macaron-pink/50');
+          // 渲染筛选后的清单
+          renderChecklist(btn.getAttribute('data-tab'));
+        });
+      });
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      initTabs();
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
